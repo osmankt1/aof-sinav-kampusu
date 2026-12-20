@@ -1,3 +1,4 @@
+
 name: iOS Simulator Build
 
 on:
@@ -9,17 +10,15 @@ on:
 jobs:
   build:
     runs-on: macos-15
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Extract project ZIP
-        run: |
-          unzip -o AOFSinavKampusu_iOS_GitHub_Actions.zip -d .
+        run: unzip -o AOFSinavKampusu_iOS_GitHub_Actions.zip -d .
 
-      - name: Show Xcode version
-        run: xcodebuild -version
+      - name: Fix project folder reference
+        run: |
+          sed -i '' 's/path = AOFSinavKampusu; sourceTree = "<group>";/sourceTree = "<group>";/' AOFSinavKampusu/AOFSinavKampusu.xcodeproj/project.pbxproj
 
       - name: Build iOS Simulator
         run: |
